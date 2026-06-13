@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Bandcamp BPM",
+  "version": "0.1.0",
+  "description": "Displays BPM for Bandcamp tracks",
+  "permissions": ["storage", "offscreen"],
+  "host_permissions": [
+    "https://*.bandcamp.com/*",
+    "https://*.bcbits.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.bandcamp.com/*"],
+      "js": ["page_bridge.js"],
+      "run_at": "document_idle",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://*.bandcamp.com/*"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
